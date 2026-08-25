@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minecraft Bedrock Server Dashboard</title>
+  <meta name="description" content="Production-ready web dashboard for Minecraft Bedrock Dedicated Server" />
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2310B981'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>" />
+
+  <!-- Vanilla CSS Design System Stylesheets -->
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/glassmorphism.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+  <link rel="stylesheet" href="styles/players.css" />
+  <link rel="stylesheet" href="styles/console.css" />
+  <link rel="stylesheet" href="styles/settings.css" />
+  <link rel="stylesheet" href="styles/file-picker.css" />
+</head>
+<body class="cyber-dark-theme">
+  <!-- Ambient Gradient Glow Backdrop -->
+  <div class="ambient-mesh" aria-hidden="true">
+    <div class="mesh-glow mesh-emerald"></div>
+    <div class="mesh-glow mesh-diamond"></div>
+    <div class="mesh-glow mesh-amethyst"></div>
+  </div>
+
+  <!-- Main Application Wrapper -->
+  <div id="app-root" class="app-layout">
+    <!-- Top Sticky Glass Navigation Header -->
+    <header class="app-header glass-header">
+      <div class="header-container">
+        <!-- Logo & Server Brand -->
+        <div class="brand-group">
+          <div class="brand-logo-cube">
+            <span class="cube-icon">⛏</span>
+          </div>
+          <div class="brand-text">
+            <h1 class="brand-title">BEDROCK<span class="highlight-diamond">DASH</span></h1>
+            <span class="brand-subtitle">Dedicated Server Manager</span>
+          </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="app-nav" aria-label="Main Navigation">
+          <ul class="nav-tabs" role="tablist">
+            <li role="presentation">
+              <button id="tab-btn-overview" class="tab-btn active" role="tab" aria-selected="true" aria-controls="view-overview" data-tab="overview">
+                <span class="tab-icon">📊</span>
+                <span class="tab-label">Overview</span>
+              </button>
+            </li>
+            <li role="presentation">
+              <button id="tab-btn-players" class="tab-btn" role="tab" aria-selected="false" aria-controls="view-players" data-tab="players">
+                <span class="tab-icon">👥</span>
+                <span class="tab-label">Players</span>
+                <span id="nav-player-count-badge" class="badge-count badge-diamond">0</span>
+              </button>
+            </li>
+            <li role="presentation">
+              <button id="tab-btn-console" class="tab-btn" role="tab" aria-selected="false" aria-controls="view-console" data-tab="console">
+                <span class="tab-icon">💻</span>
+                <span class="tab-label">Console</span>
+                <span id="nav-console-status-dot" class="status-dot dot-emerald"></span>
+              </button>
+            </li>
+            <li role="presentation">
+              <button id="tab-btn-settings" class="tab-btn" role="tab" aria-selected="false" aria-controls="view-settings" data-tab="settings">
+                <span class="tab-icon">⚙️</span>
+                <span class="tab-label">Settings</span>
+                <span id="nav-settings-unsaved-dot" class="unsaved-dot hidden" title="Unsaved changes"></span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Quick Status Pill & Global Actions -->
+        <div class="header-actions">
+          <div id="global-status-pill" class="status-pill status-pill-online">
+            <span class="pulse-indicator"></span>
+            <span id="global-status-text" class="status-text">ONLINE</span>
+          </div>
+          <button id="btn-refresh-all" class="btn btn-icon btn-glass" title="Refresh Server Data" aria-label="Refresh">
+            <span class="icon">🔄</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area with Tab Views -->
+    <main class="app-main container">
+      <!-- 1. OVERVIEW VIEW -->
+      <section id="view-overview" class="tab-view active" role="tabpanel" aria-labelledby="tab-btn-overview">
+        <div class="view-header">
+          <h2 class="view-title">Server Overview</h2>
+          <p class="view-description">Real-time status, active player metrics, world parameters, and system telemetry.</p>
+        </div>
+
+        <!-- Metric Cards Grid -->
+        <div class="dashboard-grid">
+          <!-- Status & MOTD Card -->
+          <div class="glass-card metric-card card-status-hero glow-emerald">
+            <div class="card-header">
+              <span class="card-subtitle">Server Health</span>
+              <span id="overview-version-badge" class="badge badge-diamond">Bedrock Dedicated</span>
+            </div>
+            <div class="card-body">
+              <div class="status-hero-display">
+                <div id="overview-status-beacon" class="status-beacon beacon-online"></div>
+                <div>
+                  <h3 id="overview-server-name" class="server-hero-name">Minecraft Server</h3>
+                  <p id="overview-motd" class="server-hero-motd">Dedicated Server</p>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="metric-mini-stat">
+                <span class="stat-label">RCON Connection</span>
+                <span id="overview-rcon-state" class="stat-value text-emerald">Connected</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Player Count Metric Card -->
+          <div class="glass-card metric-card glow-diamond">
+            <div class="card-header">
+              <span class="card-subtitle">Active Players</span>
+              <span class="card-icon text-diamond">👥</span>
+            </div>
+            <div class="card-body">
+              <div class="metric-number-wrapper">
+                <span id="overview-player-count" class="metric-number">0</span>
+                <span id="overview-max-players" class="metric-denominator">/ 10</span>
+              </div>
+              <div class="progress-bar-container">
+                <div id="overview-player-progress" class="progress-bar-fill fill-diamond" style="width: 0%;"></div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="stat-label">Max Allowed:</span>
+              <span id="overview-max-players-label" class="stat-value">10 Slots</span>
+            </div>
+          </div>
+
+          <!-- World & Mode Metric Card -->
+          <div class="glass-card metric-card glow-amethyst">
+            <div class="card-header">
+              <span class="card-subtitle">World & Gameplay</span>
+              <span class="card-icon text-amethyst">🌍</span>
+            </div>
+            <div class="card-body">
+              <div class="stats-list">
+                <div class="stat-row">
+                  <span class="stat-row-label">Gamemode:</span>
+                  <span id="overview-gamemode" class="badge badge-amethyst">SURVIVAL</span>
+                </div>
+                <div class="stat-row">
+                  <span class="stat-row-label">Difficulty:</span>
+                  <span id="overview-difficulty" class="badge badge-gold">EASY</span>
+                </div>
+                <div class="stat-row">
+                  <span class="stat-row-label">Allow Cheats:</span>
+                  <span id="overview-cheats" class="badge badge-muted">OFF</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="stat-label">Level Name:</span>
+              <span id="overview-level-name" class="stat-value truncate">Bedrock level</span>
+            </div>
+          </div>
+
+          <!-- Network & Ports Metric Card -->
+          <div class="glass-card metric-card glow-gold">
+            <div class="card-header">
+              <span class="card-subtitle">Network & Ports</span>
+              <span class="card-icon text-gold">⚡</span>
+            </div>
+            <div class="card-body">
+              <div class="stats-list">
+                <div class="stat-row">
+                  <span class="stat-row-label">IPv4 UDP Port:</span>
+                  <span id="overview-port-v4" class="stat-value font-mono">19132</span>
+                </div>
+                <div class="stat-row">
+                  <span class="stat-row-label">IPv6 UDP Port:</span>
+                  <span id="overview-port-v6" class="stat-value font-mono">19133</span>
+                </div>
+                <div class="stat-row">
+                  <span class="stat-row-label">LAN Visibility:</span>
+                  <span id="overview-lan-visibility" class="badge badge-emerald">ENABLED</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="stat-label">Online Auth:</span>
+              <span id="overview-online-mode" class="stat-value text-emerald">Xbox Live (True)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PLAYERS VIEW -->
+      <section id="view-players" class="tab-view" role="tabpanel" aria-labelledby="tab-btn-players">
+        <div class="view-header players-header-row">
+          <div>
+            <h2 class="view-title">Player Management</h2>
+            <p class="view-description">Monitor online players, manage bans, and control server allowlists.</p>
+          </div>
+          <!-- Whitelist Master Toggle -->
+          <div class="whitelist-master-bar glass-card">
+            <span class="whitelist-label">Enforce Whitelist:</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="whitelist-master-toggle" />
+              <span class="slider"></span>
+            </label>
+            <span id="whitelist-status-label" class="badge badge-muted">OFF</span>
+          </div>
+        </div>
+
+        <div class="player-insights" aria-label="Player statistics">
+          <div class="player-insight glass-card">
+            <span class="insight-label">Online now</span>
+            <strong id="player-stat-online" class="insight-value">0</strong>
+            <span id="player-stat-capacity" class="insight-meta">of 0 slots</span>
+          </div>
+          <div class="player-insight glass-card">
+            <span class="insight-label">Average latency</span>
+            <strong id="player-stat-ping" class="insight-value">--</strong>
+            <span id="player-stat-ping-range" class="insight-meta">No latency samples</span>
+          </div>
+          <div class="player-insight glass-card">
+            <span class="insight-label">Identity coverage</span>
+            <strong id="player-stat-xuid" class="insight-value">0%</strong>
+            <span class="insight-meta">Players with XUID</span>
+          </div>
+          <div class="player-insight glass-card">
+            <span class="insight-label">Device telemetry</span>
+            <strong id="player-stat-device" class="insight-value">0%</strong>
+            <span class="insight-meta">Reported by server logs</span>
+          </div>
+        </div>
+
+        <!-- Player Sub-Tabs -->
+        <div class="player-subtabs-bar">
+          <div class="subtabs-segmented">
+            <button id="subtab-btn-online" class="subtab-btn active" data-subtab="online">
+              Online Players (<span id="subtab-count-online">0</span>)
+            </button>
+            <button id="subtab-btn-banned" class="subtab-btn" data-subtab="banned">
+              Banned Players (<span id="subtab-count-banned">0</span>)
+            </button>
+            <button id="subtab-btn-whitelist" class="subtab-btn" data-subtab="whitelist">
+              Allowlist (<span id="subtab-count-whitelist">0</span>)
+            </button>
+          </div>
+          <div class="player-search-bar">
+            <input type="text" id="player-search-input" class="input-text input-glass" placeholder="Search gamertag or XUID..." />
+            <button id="btn-open-whitelist-modal" class="btn btn-emerald btn-sm">
+              <span class="icon">+</span> Add to Allowlist
+            </button>
+          </div>
+        </div>
+
+        <!-- Subtab Content: Online Players -->
+        <div id="player-pane-online" class="player-pane active">
+          <div id="player-grid-online" class="players-grid">
+            <!-- Dynamic player cards rendered here by JS -->
+          </div>
+          <div id="player-empty-online" class="empty-state glass-card hidden">
+            <div class="empty-icon">🎮</div>
+            <h3 class="empty-title">No Players Online</h3>
+            <p class="empty-desc">The server is waiting for Bedrock players to join.</p>
+          </div>
+        </div>
+
+        <!-- Subtab Content: Banned Players -->
+        <div id="player-pane-banned" class="player-pane hidden">
+          <div id="player-grid-banned" class="players-grid">
+            <!-- Dynamic banned cards rendered here -->
+          </div>
+          <div id="player-empty-banned" class="empty-state glass-card hidden">
+            <div class="empty-icon">🛡️</div>
+            <h3 class="empty-title">No Banned Players</h3>
+            <p class="empty-desc">There are currently no active player bans on record.</p>
+          </div>
+        </div>
+
+        <!-- Subtab Content: Allowlist -->
+        <div id="player-pane-whitelist" class="player-pane hidden">
+          <div id="player-grid-whitelist" class="players-grid">
+            <!-- Dynamic whitelist cards rendered here -->
+          </div>
+          <div id="player-empty-whitelist" class="empty-state glass-card hidden">
+            <div class="empty-icon">📜</div>
+            <h3 class="empty-title">Allowlist is Empty</h3>
+            <p class="empty-desc">Click "Add to Allowlist" to grant player access.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. CONSOLE TAB -->
+      <section id="view-console" class="tab-view" role="tabpanel" aria-labelledby="tab-btn-console">
+        <div class="view-header">
+          <h2 class="view-title">Live Server Console</h2>
+          <p class="view-description">Real-time bi-directional RCON terminal stream and interactive command executor.</p>
+        </div>
+
+        <!-- Glass Terminal Window Chassis -->
+        <div class="terminal-window glass-card">
+          <!-- Terminal Header Bar -->
+          <div class="terminal-header">
+            <div class="terminal-dots">
+              <span class="dot dot-close"></span>
+              <span class="dot dot-minimize"></span>
+              <span class="dot dot-expand"></span>
+            </div>
+            <div class="terminal-title">
+              <span class="terminal-icon font-mono">&gt;_</span>
+              <span id="terminal-connection-label">BDS RCON STREAM</span>
+            </div>
+            <div class="terminal-actions">
+              <label class="toggle-control-label">
+                <input type="checkbox" id="terminal-autoscroll-toggle" checked />
+                <span>Auto-Scroll</span>
+              </label>
+              <button id="btn-terminal-copy" class="btn btn-glass btn-xs" title="Copy Terminal Logs">
+                Copy
+              </button>
+              <button id="btn-terminal-clear" class="btn btn-glass btn-xs" title="Clear Terminal Logs">
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <!-- Log Messages Stream Area -->
+          <div id="terminal-log-container" class="terminal-logs font-mono">
+            <!-- Dynamic log rows rendered here -->
+          </div>
+
+          <div id="terminal-scroll-bottom" class="scroll-bottom-pill hidden">
+            <span>Jump to Bottom ↓</span>
+          </div>
+
+          <!-- Command Prompt Input Bar -->
+          <form id="terminal-command-form" class="terminal-input-bar">
+            <span class="terminal-prompt-chevron font-mono">&gt;</span>
+            <input
+              type="text"
+              id="terminal-command-input"
+              class="terminal-input font-mono"
+              placeholder="Type BDS command (e.g. list, help, give @s diamond, kick Steve)..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button type="submit" id="btn-terminal-send" class="btn btn-emerald btn-terminal-run">
+              <span class="btn-text">Execute</span>
+              <span class="icon">↵</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 4. SETTINGS TAB -->
+      <section id="view-settings" class="tab-view" role="tabpanel" aria-labelledby="tab-btn-settings">
+        <div class="view-header settings-header-row">
+          <div>
+            <h2 class="view-title">Server Properties Configuration</h2>
+            <p class="view-description">Modify Bedrock server settings with visual controls or raw properties editor.</p>
+          </div>
+          <!-- Mode Switcher -->
+          <div class="settings-mode-switch segmented-glass">
+            <button id="btn-mode-visual" class="mode-btn active" data-mode="visual">Visual Form</button>
+            <button id="btn-mode-raw" class="mode-btn" data-mode="raw">Raw Editor</button>
+          </div>
+        </div>
+
+        <!-- Active Server Properties File Path Banner -->
+        <div class="glass-card settings-file-path-banner active-properties-path-card glow-diamond">
+          <div class="path-banner-main active-path-info">
+            <div class="path-banner-icon-group">
+              <span class="path-banner-icon">📄</span>
+            </div>
+            <div class="path-banner-details">
+              <div class="path-banner-header">
+                <span class="path-banner-label active-path-label">server.properties Location</span>
+                <span id="settings-path-status-badge" class="badge badge-emerald">Active</span>
+              </div>
+              <div class="path-banner-display-row">
+                <code id="settings-current-path-display" class="path-code active-path-code font-mono truncate" title="Current server.properties location">
+                  server.properties
+                </code>
+              </div>
+            </div>
+          </div>
+          <div class="path-banner-actions">
+            <button type="button" id="btn-open-file-picker" class="btn btn-primary btn-sm">
+              <span class="icon">🗂️</span>
+              <span class="btn-label">Browse...</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Allowlist File Path Banner -->
+        <div class="glass-card settings-file-path-banner glow-amethyst" style="margin-top:0.75rem;">
+          <div class="path-banner-main active-path-info">
+            <div class="path-banner-icon-group">
+              <span class="path-banner-icon">📜</span>
+            </div>
+            <div class="path-banner-details">
+              <div class="path-banner-header">
+                <span class="path-banner-label active-path-label">allowlist.json Location</span>
+                <span id="settings-allowlist-status-badge" class="badge badge-muted">Not Set</span>
+              </div>
+              <div class="path-banner-display-row">
+                <code id="settings-allowlist-path-display" class="path-code active-path-code font-mono truncate" title="Current allowlist.json location">
+                  allowlist.json
+                </code>
+              </div>
+            </div>
+          </div>
+          <div class="path-banner-actions">
+            <button type="button" id="btn-open-allowlist-picker" class="btn btn-sm" style="background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.4);color:var(--accent-amethyst,#a78bfa);">
+              <span class="icon">🗂️</span>
+              <span class="btn-label">Browse...</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Visual Categorized Form Mode -->
+        <div id="settings-pane-visual" class="settings-pane active">
+          <form id="settings-visual-form" class="settings-categories-grid">
+            <!-- General Settings Glass Card -->
+            <div class="glass-card settings-card">
+              <div class="card-header">
+                <h3 class="category-heading"><span class="category-icon">⚙️</span> General Server</h3>
+              </div>
+              <div class="card-body form-grid">
+                <div class="form-group">
+                  <label for="prop-server-name" class="form-label">Server Name / MOTD</label>
+                  <input type="text" id="prop-server-name" name="server-name" class="input-text input-glass" />
+                  <span class="form-help">Displayed in Minecraft multiplayer server list</span>
+                </div>
+                <div class="form-group">
+                  <label for="prop-player-idle-timeout" class="form-label">Idle Timeout (Minutes)</label>
+                  <input type="number" id="prop-player-idle-timeout" name="player-idle-timeout" min="0" max="1440" class="input-number input-glass" />
+                  <span class="form-help">0 = disabled. Auto-kick after inactivity</span>
+                </div>
+                <div class="form-group toggle-group">
+                  <div class="toggle-text">
+                    <span class="toggle-title">Texturepack Required</span>
+                    <span class="form-help">Force clients to download world resource packs</span>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="prop-texturepack-required" name="texturepack-required" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Gameplay Settings Glass Card -->
+            <div class="glass-card settings-card">
+              <div class="card-header">
+                <h3 class="category-heading"><span class="category-icon">⚔️</span> Gameplay & Difficulty</h3>
+              </div>
+              <div class="card-body form-grid">
+                <div class="form-group">
+                  <label for="prop-gamemode" class="form-label">Default Gamemode</label>
+                  <select id="prop-gamemode" name="gamemode" class="select-dropdown select-glass">
+                    <option value="survival">Survival</option>
+                    <option value="creative">Creative</option>
+                    <option value="adventure">Adventure</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="prop-difficulty" class="form-label">World Difficulty</label>
+                  <select id="prop-difficulty" name="difficulty" class="select-dropdown select-glass">
+                    <option value="peaceful">Peaceful</option>
+                    <option value="easy">Easy</option>
+                    <option value="normal">Normal</option>
+                    <option value="hard">Hard</option>
+                  </select>
+                </div>
+                <div class="form-group toggle-group">
+                  <div class="toggle-text">
+                    <span class="toggle-title">Allow Cheats</span>
+                    <span class="form-help">Enable operator slash commands in-game</span>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="prop-allow-cheats" name="allow-cheats" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+                <div class="form-group toggle-group">
+                  <div class="toggle-text">
+                    <span class="toggle-title">Force Gamemode</span>
+                    <span class="form-help">Reset player gamemode to default upon rejoin</span>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="prop-force-gamemode" name="force-gamemode" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Network & Connectivity Glass Card -->
+            <div class="glass-card settings-card">
+              <div class="card-header">
+                <h3 class="category-heading"><span class="category-icon">🌐</span> Network & Ports</h3>
+              </div>
+              <div class="card-body form-grid">
+                <div class="form-group">
+                  <label for="prop-server-port" class="form-label">IPv4 Server Port</label>
+                  <input type="number" id="prop-server-port" name="server-port" min="1" max="65535" class="input-number input-glass font-mono" />
+                </div>
+                <div class="form-group">
+                  <label for="prop-server-portv6" class="form-label">IPv6 Server Port</label>
+                  <input type="number" id="prop-server-portv6" name="server-portv6" min="1" max="65535" class="input-number input-glass font-mono" />
+                </div>
+                <div class="form-group">
+                  <label for="prop-max-players" class="form-label">Max Player Slots</label>
+                  <input type="number" id="prop-max-players" name="max-players" min="1" max="65535" class="input-number input-glass" />
+                </div>
+                <div class="form-group toggle-group">
+                  <div class="toggle-text">
+                    <span class="toggle-title">LAN Visibility</span>
+                    <span class="form-help">Broadcast server discovery packets on local LAN</span>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="prop-enable-lan-visibility" name="enable-lan-visibility" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Security & Permissions Glass Card -->
+            <div class="glass-card settings-card">
+              <div class="card-header">
+                <h3 class="category-heading"><span class="category-icon">🛡️</span> Security & Authentication</h3>
+              </div>
+              <div class="card-body form-grid">
+                <div class="form-group toggle-group">
+                  <div class="toggle-text">
+                    <span class="toggle-title">Online Mode</span>
+                    <span class="form-help">Require authenticated Xbox Live accounts</span>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="prop-online-mode" name="online-mode" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+                <div class="form-group toggle-group">
+                  <div class="toggle-text">
+                    <span class="toggle-title">Allowlist / Whitelist</span>
+                    <span class="form-help">Enforce strict player allowlist</span>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="prop-allow-list" name="allow-list" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+                <div class="form-group">
+                  <label for="prop-default-player-permission-level" class="form-label">Default Permission Level</label>
+                  <select id="prop-default-player-permission-level" name="default-player-permission-level" class="select-dropdown select-glass">
+                    <option value="visitor">Visitor (Read only)</option>
+                    <option value="member">Member (Standard player)</option>
+                    <option value="operator">Operator (Admin)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- World Generation Glass Card -->
+            <div class="glass-card settings-card">
+              <div class="card-header">
+                <h3 class="category-heading"><span class="category-icon">🌲</span> World & Simulation</h3>
+              </div>
+              <div class="card-body form-grid">
+                <div class="form-group">
+                  <label for="prop-level-name" class="form-label">Level / World Name</label>
+                  <input type="text" id="prop-level-name" name="level-name" class="input-text input-glass" />
+                </div>
+                <div class="form-group">
+                  <label for="prop-level-seed" class="form-label">World Seed</label>
+                  <input type="text" id="prop-level-seed" name="level-seed" placeholder="(Leave blank for random)" class="input-text input-glass font-mono" />
+                </div>
+                <div class="form-group">
+                  <label for="prop-view-distance" class="form-label">Max View Distance (Chunks)</label>
+                  <input type="number" id="prop-view-distance" name="view-distance" min="5" max="96" class="input-number input-glass" />
+                </div>
+                <div class="form-group">
+                  <label for="prop-tick-distance" class="form-label">Tick Simulation Distance</label>
+                  <input type="number" id="prop-tick-distance" name="tick-distance" min="4" max="12" class="input-number input-glass" />
+                </div>
+              </div>
+            </div>
+
+            <!-- RCON Remote Management Glass Card -->
+            <div class="glass-card settings-card glow-amethyst">
+              <div class="card-header">
+                <h3 class="category-heading"><span class="category-icon">⚡</span> RCON Configuration</h3>
+              </div>
+              <div class="card-body form-grid">
+                <div class="form-group toggle-group">
+                  <div class="toggle-text">
+                    <span class="toggle-title">Enable RCON</span>
+                    <span class="form-help">Required for dashboard remote administration</span>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="prop-enable-rcon" name="enable-rcon" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+                <div class="form-group">
+                  <label for="prop-rcon-port" class="form-label">RCON Port</label>
+                  <input type="number" id="prop-rcon-port" name="rcon.port" min="1" max="65535" class="input-number input-glass font-mono" />
+                </div>
+                <div class="form-group">
+                  <label for="prop-rcon-password" class="form-label">RCON Password</label>
+                  <input type="password" id="prop-rcon-password" name="rcon.password" class="input-text input-glass font-mono" />
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Raw Editor Mode -->
+        <div id="settings-pane-raw" class="settings-pane hidden">
+          <div class="raw-editor-wrapper glass-card">
+            <div class="raw-editor-toolbar">
+              <span class="toolbar-title font-mono">server.properties</span>
+              <span class="toolbar-hint">Edit key=value directly. Comments (#) are preserved.</span>
+            </div>
+            <div class="raw-editor-body">
+              <textarea id="raw-properties-textarea" class="raw-textarea font-mono" spellcheck="false"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky Floating Save / Reset Action Bar -->
+        <div id="settings-floating-bar" class="settings-floating-bar glass-card hidden">
+          <div class="floating-bar-info">
+            <span class="unsaved-warning-icon">⚠️</span>
+            <span>You have unsaved changes in server.properties</span>
+          </div>
+          <div class="floating-bar-actions">
+            <button id="btn-settings-reset" class="btn btn-glass">Discard</button>
+            <button id="btn-settings-save" class="btn btn-emerald">
+              <span class="btn-label">Save Changes</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Global Toast Notification Stack -->
+    <div id="toast-container" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Modals (Native <dialog> elements) -->
+    
+    <!-- 1. Kick Player Confirmation Modal -->
+    <dialog id="modal-kick" class="modal-dialog glass-card">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title text-gold"><span class="modal-icon">⚠️</span> Kick Player</h3>
+          <button class="modal-close-btn" data-close-modal="modal-kick" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p>Are you sure you want to disconnect <strong id="modal-kick-player-name" class="highlight-player">Player</strong> from the server?</p>
+          <div class="form-group" style="margin-top: 1rem;">
+            <label for="kick-reason-input" class="form-label">Kick Reason (Optional):</label>
+            <input type="text" id="kick-reason-input" class="input-text input-glass" placeholder="e.g. Inactivity, server maintenance, rule violation..." />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-glass" data-close-modal="modal-kick">Cancel</button>
+          <button id="btn-confirm-kick" class="btn btn-gold">Confirm Kick</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- 2. Ban Player Danger Modal -->
+    <dialog id="modal-ban" class="modal-dialog glass-card">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title text-redstone"><span class="modal-icon">🚫</span> Ban Player</h3>
+          <button class="modal-close-btn" data-close-modal="modal-ban" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p>Are you sure you want to permanently ban <strong id="modal-ban-player-name" class="highlight-player">Player</strong>?</p>
+          <p class="modal-warning-subtext">The player will be immediately disconnected and prevented from rejoining.</p>
+          <div class="form-group" style="margin-top: 1rem;">
+            <label for="ban-reason-input" class="form-label">Ban Reason (Optional):</label>
+            <input type="text" id="ban-reason-input" class="input-text input-glass" placeholder="e.g. Griefing, cheating, toxic behavior..." />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-glass" data-close-modal="modal-ban">Cancel</button>
+          <button id="btn-confirm-ban" class="btn btn-danger">Confirm Ban</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- 3. Add to Whitelist Modal -->
+    <dialog id="modal-whitelist-add" class="modal-dialog glass-card">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title text-emerald"><span class="modal-icon">📜</span> Add Player to Allowlist</h3>
+          <button class="modal-close-btn" data-close-modal="modal-whitelist-add" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="whitelist-player-input" class="form-label">Minecraft Gamertag / Name:</label>
+            <input type="text" id="whitelist-player-input" class="input-text input-glass" placeholder="e.g. Steve, Alex or &quot;Gamer Tag With Spaces&quot;" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-glass" data-close-modal="modal-whitelist-add">Cancel</button>
+          <button id="btn-confirm-whitelist-add" class="btn btn-emerald">Add to Whitelist</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- 4. Visual Host File Explorer Modal -->
+    <dialog id="modal-file-picker" class="modal-dialog modal-dialog-lg file-picker-modal file-picker-dialog glass-card" aria-labelledby="file-picker-title" aria-modal="true">
+      <div class="modal-content file-picker-modal-content file-picker-container">
+        <!-- Modal Header -->
+        <div class="modal-header file-picker-header">
+          <div class="file-picker-title-group">
+            <div class="file-picker-title-icon">🗂️</div>
+            <div>
+              <h3 id="file-picker-title" class="file-picker-title text-diamond">Browse Host Files</h3>
+              <span class="file-picker-subtitle">Navigate host drives to select a Bedrock server.properties file</span>
+            </div>
+          </div>
+          <button class="modal-close-btn" data-close-modal="modal-file-picker" aria-label="Close file browser">&times;</button>
+        </div>
+
+        <!-- Drive Selector Pills Bar -->
+        <div class="file-picker-drives-section">
+          <span class="drives-label">Host Drives:</span>
+          <div id="file-picker-drives-bar" class="file-picker-drives-bar" role="toolbar" aria-label="Mounted Host Drives">
+            <!-- Dynamically rendered drive pills -->
+          </div>
+        </div>
+
+        <!-- Navigation & Search Toolbar -->
+        <div class="file-picker-toolbar">
+          <!-- Up Directory & Breadcrumb Trail -->
+          <div class="file-picker-nav-group">
+            <button type="button" id="file-picker-btn-up" class="btn btn-icon btn-glass btn-sm" title="Go up to parent folder (Backspace)" aria-label="Up to parent folder">
+              <span class="icon">⬆️</span>
+            </button>
+            <nav id="file-picker-breadcrumbs" class="file-picker-breadcrumbs" aria-label="Current Directory Breadcrumbs">
+              <!-- Dynamically rendered breadcrumbs -->
+            </nav>
+            <button type="button" id="file-picker-btn-refresh" class="btn btn-icon btn-glass btn-sm" title="Refresh current folder" aria-label="Refresh current folder">
+              <span class="icon">🔄</span>
+            </button>
+          </div>
+
+          <!-- Quick Search / Filter Input -->
+          <div class="file-picker-search-group">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              type="search"
+              id="file-picker-search-input"
+              class="input-text input-glass input-sm font-mono"
+              placeholder="Filter entries... (e.g. server.properties)"
+              aria-label="Filter current directory entries"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button type="button" id="file-picker-search-clear" class="btn-search-clear hidden" aria-label="Clear filter">&times;</button>
+          </div>
+        </div>
+
+        <!-- Main Scrollable Content Area -->
+        <div class="file-picker-body-wrapper file-picker-content-area">
+          <!-- Loading State Overlay -->
+          <div id="file-picker-loading" class="file-picker-state-msg hidden" aria-live="polite">
+            <div class="fs-spinner spinner-diamond"></div>
+            <span class="loading-text font-mono">Scanning directory...</span>
+          </div>
+
+          <!-- Error / Permission Denied State -->
+          <div id="file-picker-error" class="file-picker-state-msg error-state hidden" aria-live="assertive">
+            <span class="error-icon">⚠️</span>
+            <div class="error-details error-banner-content">
+              <span id="file-picker-error-title" class="error-title">Access Restricted</span>
+              <span id="file-picker-error-msg" class="error-description">Permission denied accessing this directory.</span>
+            </div>
+            <button type="button" id="file-picker-btn-error-back" class="btn btn-sm btn-glass">
+              <span>⬅️ Return to Parent Folder</span>
+            </button>
+          </div>
+
+          <!-- Empty Directory State -->
+          <div id="file-picker-empty" class="file-picker-state-msg empty-state hidden">
+            <span class="empty-icon">📂</span>
+            <span class="empty-text">This folder is empty or no files match the active filter.</span>
+          </div>
+
+          <!-- Main Interactive File/Folder List -->
+          <ul
+            id="file-picker-list"
+            class="file-picker-list file-list-items"
+            role="listbox"
+            tabindex="0"
+            aria-label="Files and folders list"
+            aria-activedescendant=""
+          >
+            <!-- Dynamically rendered items -->
+          </ul>
+        </div>
+
+        <!-- Selection Status & Action Footer -->
+        <div class="modal-footer file-picker-footer">
+          <div class="file-picker-selection-info">
+            <span class="selection-label">Target File:</span>
+            <code id="file-picker-selected-path-display" class="font-mono selection-path-preview truncate">
+              No file selected
+            </code>
+            <span id="file-picker-selection-badge" class="badge badge-muted badge-xs">None</span>
+          </div>
+          <div class="file-picker-footer-actions file-picker-actions">
+            <button type="button" class="btn btn-glass" data-close-modal="modal-file-picker">Cancel</button>
+            <button type="button" id="file-picker-btn-confirm" class="btn btn-emerald" disabled>
+              <span class="btn-icon">⚡</span>
+              <span class="btn-label">Select & Load Properties</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </div>
+
+  <!-- Client Application Entrypoint Script -->
+  <script type="module" src="scripts/app.js"></script>
+</body>
+</html>

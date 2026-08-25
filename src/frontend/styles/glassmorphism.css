@@ -1,0 +1,181 @@
+/* ==========================================================================
+   MINECRAFT BEDROCK SERVER WEB DASHBOARD — GLASSMORPHISM & ANIMATION SYSTEM
+   ========================================================================== */
+
+/* --- Frosted Glass Primitives --- */
+.glass-card,
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: var(--glass-blur-md);
+  -webkit-backdrop-filter: var(--glass-blur-md);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-glass);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
+}
+
+.glass-card:hover {
+  border-color: var(--border-glow);
+}
+
+.glass-panel-subtle {
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+}
+
+.glass-backdrop {
+  background: var(--bg-modal-backdrop);
+  backdrop-filter: var(--glass-blur-md);
+  -webkit-backdrop-filter: var(--glass-blur-md);
+}
+
+/* --- Material Glow Modifiers --- */
+.glow-emerald {
+  border-color: rgba(16, 185, 129, 0.25);
+}
+.glow-emerald:hover {
+  border-color: rgba(16, 185, 129, 0.45);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37), var(--shadow-glow-emerald);
+}
+
+.glow-diamond {
+  border-color: rgba(6, 182, 212, 0.25);
+}
+.glow-diamond:hover {
+  border-color: rgba(6, 182, 212, 0.45);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37), var(--shadow-glow-diamond);
+}
+
+.glow-redstone {
+  border-color: rgba(239, 68, 68, 0.25);
+}
+.glow-redstone:hover {
+  border-color: rgba(239, 68, 68, 0.45);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37), var(--shadow-glow-redstone);
+}
+
+.glow-amethyst {
+  border-color: rgba(139, 92, 246, 0.25);
+}
+.glow-amethyst:hover {
+  border-color: rgba(139, 92, 246, 0.45);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37), var(--shadow-glow-amethyst);
+}
+
+.glow-gold {
+  border-color: rgba(245, 158, 11, 0.25);
+}
+.glow-gold:hover {
+  border-color: rgba(245, 158, 11, 0.45);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37), 0 0 20px -3px var(--accent-gold-glow);
+}
+
+/* --- Keyframe Animations --- */
+
+/* Live Pulse Halo: Emerald (Online) */
+@keyframes status-pulse-emerald {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+/* Live Pulse Halo: Redstone (Offline) */
+@keyframes status-pulse-redstone {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+/* Card & View Transitions */
+@keyframes fadeInSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Native Dialog Modal Entrance */
+@keyframes modalZoomFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Toast Slide-In Entrance */
+@keyframes toastEntrance {
+  from {
+    opacity: 0;
+    transform: translateX(100%) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* Toast Progress Timer */
+@keyframes toastProgress {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
+
+/* Spinner */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinning {
+  animation: spin 1s linear infinite !important;
+}
+
+/* Skeleton Loading Shimmer */
+@keyframes skeletonShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.04) 25%, rgba(255, 255, 255, 0.08) 50%, rgba(255, 255, 255, 0.04) 75%);
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}

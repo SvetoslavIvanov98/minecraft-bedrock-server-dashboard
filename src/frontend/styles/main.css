@@ -1,0 +1,555 @@
+/* ==========================================================================
+   MINECRAFT BEDROCK SERVER WEB DASHBOARD — MAIN DESIGN SYSTEM & SCAFFOLDING
+   ========================================================================== */
+
+:root {
+  /* --- Base Color Palette --- */
+  --bg-primary: #0b0f19;
+  --bg-secondary: #111827;
+  --bg-tertiary: #1f2937;
+  --bg-elevated: #161e2e;
+  --bg-card: rgba(17, 24, 39, 0.70);
+  --bg-card-hover: rgba(31, 41, 55, 0.75);
+  --bg-input: rgba(15, 23, 42, 0.65);
+  --bg-modal-backdrop: rgba(3, 7, 18, 0.75);
+
+  /* --- Text & Foreground --- */
+  --text-primary: #f9fafb;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  --text-inverse: #0b0f19;
+
+  /* --- Minecraft Vibrant Material Accents --- */
+  /* Emerald (Health / Online / Success / Whitelist) */
+  --accent-emerald: #10b981;
+  --accent-emerald-hover: #059669;
+  --accent-emerald-glow: rgba(16, 185, 129, 0.35);
+  --accent-emerald-subtle: rgba(16, 185, 129, 0.12);
+
+  /* Diamond (Metrics / Connections / Primary Active) */
+  --accent-diamond: #06b6d4;
+  --accent-diamond-hover: #0891b2;
+  --accent-diamond-glow: rgba(6, 182, 212, 0.35);
+  --accent-diamond-subtle: rgba(6, 182, 212, 0.12);
+
+  /* Redstone (Offline / Bans / Danger / Errors) */
+  --accent-redstone: #ef4444;
+  --accent-redstone-hover: #dc2626;
+  --accent-redstone-glow: rgba(239, 68, 68, 0.35);
+  --accent-redstone-subtle: rgba(239, 68, 68, 0.12);
+
+  /* Amethyst (Console / Terminal / Settings / Advanced) */
+  --accent-amethyst: #8b5cf6;
+  --accent-amethyst-hover: #7c3aed;
+  --accent-amethyst-glow: rgba(139, 92, 246, 0.35);
+  --accent-amethyst-subtle: rgba(139, 92, 246, 0.12);
+
+  /* Gold (Warnings / Kicks / Unsaved State) */
+  --accent-gold: #f59e0b;
+  --accent-gold-hover: #d97706;
+  --accent-gold-glow: rgba(245, 158, 11, 0.35);
+  --accent-gold-subtle: rgba(245, 158, 11, 0.12);
+
+  /* Lapis (Info / Blue Secondary) */
+  --accent-lapis: #3b82f6;
+  --accent-lapis-hover: #2563eb;
+  --accent-lapis-glow: rgba(59, 130, 246, 0.35);
+  --accent-lapis-subtle: rgba(59, 130, 246, 0.12);
+
+  /* --- Borders & Outlines --- */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-glass: rgba(255, 255, 255, 0.12);
+  --border-glow: rgba(255, 255, 255, 0.25);
+  --border-focus: var(--accent-diamond);
+
+  /* --- Glassmorphism & Blurs --- */
+  --glass-blur-sm: blur(8px);
+  --glass-blur-md: blur(16px);
+  --glass-blur-lg: blur(24px);
+  --glass-specular: inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+  --glass-specular-subtle: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+
+  /* --- Elevation Shadows --- */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.45);
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.37), var(--glass-specular);
+  --shadow-glow-emerald: 0 0 20px -3px var(--accent-emerald-glow);
+  --shadow-glow-diamond: 0 0 20px -3px var(--accent-diamond-glow);
+  --shadow-glow-redstone: 0 0 20px -3px var(--accent-redstone-glow);
+  --shadow-glow-amethyst: 0 0 20px -3px var(--accent-amethyst-glow);
+
+  /* --- Typography Stack --- */
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, 'Courier New', monospace;
+
+  /* Font Sizes */
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px */
+  --text-lg: 1.125rem;   /* 18px */
+  --text-xl: 1.25rem;    /* 20px */
+  --text-2xl: 1.5rem;    /* 24px */
+  --text-3xl: 1.875rem;  /* 30px */
+
+  /* --- Border Radius --- */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* --- Transitions & Timing --- */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 350ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* --- Z-Index Hierarchy --- */
+  --z-base: 1;
+  --z-sticky: 100;
+  --z-drawer: 200;
+  --z-modal-backdrop: 500;
+  --z-modal: 510;
+  --z-toast: 1000;
+  --z-tooltip: 1100;
+}
+
+/* --- Box-Sizing & Reset --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* --- Ambient Mesh Background --- */
+.ambient-mesh {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.mesh-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.mesh-emerald {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, var(--accent-emerald) 0%, transparent 70%);
+  top: -150px;
+  left: -150px;
+}
+
+.mesh-diamond {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--accent-diamond) 0%, transparent 70%);
+  top: 30%;
+  right: -200px;
+}
+
+.mesh-amethyst {
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, var(--accent-amethyst) 0%, transparent 70%);
+  bottom: -200px;
+  left: 20%;
+}
+
+/* --- Application Layout --- */
+.app-layout {
+  position: relative;
+  z-index: var(--z-base);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 3rem 1.5rem;
+}
+
+/* --- Top Sticky Glass Header --- */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(11, 15, 25, 0.75);
+  backdrop-filter: var(--glass-blur-md);
+  -webkit-backdrop-filter: var(--glass-blur-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.header-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+/* Brand Identity */
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  user-select: none;
+}
+
+.brand-logo-cube {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.2) 0%, rgba(16, 185, 129, 0.2) 100%);
+  border: 1px solid var(--border-glass);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  box-shadow: var(--shadow-glow-diamond);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.highlight-diamond {
+  color: var(--accent-diamond);
+}
+
+.brand-subtitle {
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Navigation Tabs */
+.app-nav {
+  display: flex;
+  align-items: center;
+}
+
+.nav-tabs {
+  display: flex;
+  list-style: none;
+  gap: 0.375rem;
+  background: rgba(15, 23, 42, 0.65);
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  user-select: none;
+}
+
+.tab-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.tab-btn.active {
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.25) 0%, rgba(139, 92, 246, 0.25) 100%);
+  border-color: var(--border-glow);
+  box-shadow: var(--shadow-glow-diamond);
+}
+
+.tab-btn:focus-visible {
+  outline: 2px solid var(--accent-diamond);
+  outline-offset: 2px;
+}
+
+.tab-icon {
+  font-size: 1rem;
+}
+
+/* Header Actions */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* --- Tab Content Views --- */
+.tab-view {
+  display: none;
+  animation: fadeInSlideUp var(--transition-smooth);
+}
+
+.tab-view.active {
+  display: block;
+}
+
+.view-header {
+  margin-bottom: 1.75rem;
+}
+
+.view-title {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.view-description {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+
+/* --- Overview Dashboard Grid --- */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.metric-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 180px;
+}
+
+.metric-card .card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.card-subtitle {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.card-icon {
+  font-size: 1.25rem;
+}
+
+.status-hero-display {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.status-beacon {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.beacon-online {
+  background-color: var(--accent-emerald);
+  box-shadow: 0 0 12px var(--accent-emerald);
+  animation: status-pulse-emerald 2s infinite;
+}
+
+.beacon-offline {
+  background-color: var(--accent-redstone);
+  box-shadow: 0 0 12px var(--accent-redstone);
+  animation: status-pulse-redstone 2s infinite;
+}
+
+.server-hero-name {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.server-hero-motd {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.metric-number-wrapper {
+  display: flex;
+  align-items: baseline;
+  gap: 0.375rem;
+  margin-bottom: 0.75rem;
+}
+
+.metric-number {
+  font-size: var(--text-3xl);
+  font-weight: 800;
+  color: var(--accent-diamond);
+  line-height: 1;
+}
+
+.metric-denominator {
+  font-size: var(--text-lg);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  transition: width var(--transition-normal);
+}
+
+.fill-diamond {
+  background: linear-gradient(90deg, var(--accent-diamond) 0%, var(--accent-emerald) 100%);
+  box-shadow: var(--shadow-glow-diamond);
+}
+
+.stats-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--text-sm);
+}
+
+.stat-row-label {
+  color: var(--text-secondary);
+}
+
+.metric-card .card-footer {
+  margin-top: 1.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--text-xs);
+}
+
+.stat-label {
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Utilities */
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.text-emerald { color: var(--accent-emerald) !important; }
+.text-diamond { color: var(--accent-diamond) !important; }
+.text-redstone { color: var(--accent-redstone) !important; }
+.text-amethyst { color: var(--accent-amethyst) !important; }
+.text-gold { color: var(--accent-gold) !important; }
+.text-muted { color: var(--text-muted) !important; }
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+  .header-container {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .app-nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+  }
+  .nav-tabs {
+    width: 100%;
+    justify-content: space-around;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 1rem 1rem 2.5rem 1rem;
+  }
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  .tab-btn {
+    padding: 0.375rem 0.625rem;
+    font-size: var(--text-xs);
+  }
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

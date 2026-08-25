@@ -1,0 +1,260 @@
+/* ==========================================================================
+   MINECRAFT BEDROCK SERVER WEB DASHBOARD — LIVE TERMINAL & CONSOLE STYLES
+   ========================================================================== */
+
+.terminal-window {
+  height: calc(100vh - 240px);
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+  background: #070a13;
+  border-color: rgba(139, 92, 246, 0.3);
+}
+
+.terminal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.25rem;
+  background: rgba(15, 23, 42, 0.75);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.terminal-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-close { background-color: #ef4444; }
+.dot-minimize { background-color: #f59e0b; }
+.dot-expand { background-color: #10b981; }
+
+.terminal-title {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.terminal-icon {
+  color: var(--accent-diamond);
+  font-weight: 800;
+}
+
+.terminal-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.toggle-control-label {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle-control-label input {
+  cursor: pointer;
+}
+
+/* Log stream container */
+.terminal-logs {
+  flex: 1;
+  padding: 1rem 1.25rem;
+  overflow-y: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbars */
+.terminal-logs::-webkit-scrollbar {
+  width: 6px;
+}
+.terminal-logs::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+.terminal-logs::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.3);
+  border-radius: var(--radius-pill);
+}
+.terminal-logs::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.6);
+}
+
+/* Log Lines & Levels */
+.log-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+.log-time {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+.log-level-badge {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: var(--radius-xs);
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+
+.badge-info {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.badge-warn {
+  background: rgba(251, 191, 36, 0.15);
+  color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+.badge-error {
+  background: rgba(248, 113, 113, 0.15);
+  color: #f87171;
+  border: 1px solid rgba(248, 113, 113, 0.3);
+}
+
+.badge-command {
+  background: rgba(52, 211, 153, 0.15);
+  color: #34d399;
+  border: 1px solid rgba(52, 211, 153, 0.3);
+}
+
+.badge-system {
+  background: rgba(167, 139, 250, 0.15);
+  color: #a78bfa;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+}
+
+.log-message {
+  flex: 1;
+  color: var(--text-primary);
+}
+
+.log-info .log-message { color: #e0f2fe; }
+.log-warn .log-message { color: #fef08a; }
+.log-error {
+  background: rgba(239, 68, 68, 0.08);
+  border-left: 2px solid var(--accent-redstone);
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+}
+.log-error .log-message { color: #fca5a5; }
+.log-command .log-message { color: #6ee7b7; font-weight: 600; }
+.log-system .log-message { color: #c4b5fd; }
+
+/* Minecraft Color Codes (§) */
+.mc-color-0 { color: #000000; }
+.mc-color-1 { color: #0000aa; }
+.mc-color-2 { color: #00aa00; }
+.mc-color-3 { color: #00aaaa; }
+.mc-color-4 { color: #aa0000; }
+.mc-color-5 { color: #aa00aa; }
+.mc-color-6 { color: #ffaa00; }
+.mc-color-7 { color: #aaaaaa; }
+.mc-color-8 { color: #555555; }
+.mc-color-9 { color: #5555ff; }
+.mc-color-a { color: #55ff55; }
+.mc-color-b { color: #55ffff; }
+.mc-color-c { color: #ff5555; }
+.mc-color-d { color: #ff55ff; }
+.mc-color-e { color: #ffff55; }
+.mc-color-f { color: #ffffff; }
+
+/* ANSI Color Classes */
+.ansi-black { color: #4b5563; }
+.ansi-red { color: #ef4444; }
+.ansi-green { color: #10b981; }
+.ansi-yellow { color: #f59e0b; }
+.ansi-blue { color: #3b82f6; }
+.ansi-magenta { color: #8b5cf6; }
+.ansi-cyan { color: #06b6d4; }
+.ansi-white { color: #f9fafb; }
+
+/* Command prompt input bar */
+.terminal-input-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: rgba(15, 23, 42, 0.9);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.terminal-prompt-chevron {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--accent-diamond);
+  user-select: none;
+}
+
+.terminal-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  outline: none;
+}
+
+.terminal-input::placeholder {
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+}
+
+.btn-terminal-run {
+  padding: 0.375rem 0.875rem;
+  font-size: var(--text-xs);
+}
+
+.scroll-bottom-pill {
+  position: absolute;
+  bottom: 60px;
+  right: 24px;
+  background: rgba(139, 92, 246, 0.9);
+  color: #ffffff;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-fast);
+  z-index: 10;
+}
+.scroll-bottom-pill:hover {
+  transform: translateY(-2px);
+}

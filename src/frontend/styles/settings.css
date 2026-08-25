@@ -1,0 +1,223 @@
+/* ==========================================================================
+   MINECRAFT BEDROCK SERVER WEB DASHBOARD — SETTINGS TAB STYLES
+   ========================================================================== */
+
+.settings-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.settings-mode-switch {
+  display: flex;
+  background: rgba(15, 23, 42, 0.6);
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+}
+
+.mode-btn {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.mode-btn:hover {
+  color: var(--text-primary);
+}
+
+.mode-btn.active {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border-color: var(--border-glass);
+}
+
+/* Visual Categories Grid */
+.settings-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 5rem;
+}
+
+.settings-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.category-heading {
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.category-icon {
+  font-size: 1.125rem;
+}
+
+.form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.form-label, .setting-label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.form-help, .setting-desc {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.toggle-group {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+}
+
+.toggle-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.toggle-title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Raw Editor View */
+.raw-editor-wrapper {
+  margin-bottom: 5rem;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.raw-editor-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.25rem;
+  background: rgba(15, 23, 42, 0.75);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.toolbar-title {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--accent-diamond);
+}
+
+.toolbar-hint {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.raw-editor-body {
+  position: relative;
+  height: 500px;
+}
+
+.raw-textarea {
+  width: 100%;
+  height: 100%;
+  padding: 1rem 1.25rem;
+  background: #070a13;
+  color: var(--text-primary);
+  border: none;
+  resize: none;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  outline: none;
+  white-space: pre;
+  overflow-wrap: normal;
+  overflow-x: auto;
+}
+
+/* Floating Action Bar for Unsaved Changes */
+.settings-floating-bar {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 680px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.875rem 1.5rem;
+  border-radius: var(--radius-pill);
+  background: rgba(17, 24, 39, 0.95);
+  backdrop-filter: var(--glass-blur-lg);
+  -webkit-backdrop-filter: var(--glass-blur-lg);
+  border: 1px solid var(--accent-gold);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 20px -3px var(--accent-gold-glow);
+  z-index: var(--z-sticky);
+  animation: fadeInSlideUp var(--transition-normal);
+}
+
+.floating-bar-info {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.unsaved-warning-icon {
+  font-size: 1.125rem;
+}
+
+.floating-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.unsaved-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-gold);
+  box-shadow: 0 0 8px var(--accent-gold);
+  display: inline-block;
+}
+
+.has-error {
+  border-color: var(--accent-redstone) !important;
+}
+
+.setting-error-text {
+  font-size: 0.75rem;
+  color: var(--accent-redstone);
+  margin-top: 0.25rem;
+}

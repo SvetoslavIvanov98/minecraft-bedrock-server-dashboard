@@ -1,0 +1,64 @@
+# ==============================================================================
+# .dockerignore: Minecraft Bedrock Server Web Dashboard
+# Exclude build artifacts, local state, credentials, and unnecessary files
+# ==============================================================================
+
+# Node.js dependencies and package manager logs
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store
+
+# Build and distribution outputs
+dist
+build
+coverage
+*.tsbuildinfo
+
+# Version control and IDE files
+.git
+.gitignore
+.gitattributes
+.github
+.agents
+.antigravitycli
+.gemini
+.vscode
+.idea
+*.swp
+*.swo
+
+# Test suites, test runners, and scratch scripts
+tests
+vitest.config.ts
+test-*.cjs
+test-*.js
+TEST_READY.md
+
+# Documentation and markdown files (not needed in runtime container)
+*.md
+docs/
+
+# Local Minecraft server state and credentials
+server.properties
+allowlist.json
+whitelist.json
+permissions.json
+*.log
+data/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Docker and CI files
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# OS metadata
+.DS_Store
+Thumbs.db

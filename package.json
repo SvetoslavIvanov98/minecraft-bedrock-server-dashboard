@@ -1,0 +1,33 @@
+{
+  "name": "minecraft-bedrock-server-dashboard",
+  "version": "1.0.0",
+  "description": "Production-ready Web Dashboard for Minecraft Bedrock Dedicated Server",
+  "type": "module",
+  "main": "dist/backend/server.js",
+  "scripts": {
+    "build": "tsc && tsx scripts/copy-assets.ts",
+    "start": "node dist/backend/server.js",
+    "dev": "tsx watch src/backend/server.ts",
+    "mock:server": "tsx scripts/start-mock-server.ts",
+    "test": "vitest run",
+    "test:e2e": "vitest run tests/e2e",
+    "test:all": "tsx scripts/run-all-tests.ts",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "bedrock-protocol": "^3.58.3",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.14.9",
+    "@types/ws": "^8.5.10",
+    "tsx": "^4.15.7",
+    "typescript": "^5.5.2",
+    "vitest": "^1.6.0"
+  }
+}
